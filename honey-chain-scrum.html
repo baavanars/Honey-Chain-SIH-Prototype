@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Honey Chain — Scrum Delivery Plan</title>
+<style>
+  :root{
+    --ink:#201C17; --muted:#6E655B; --soft:#948A7E;
+    --line:#E4DED4; --paper:#FCFAF7; --shell:#F4F0EA;
+    --mint:#E4F3E9; --mint-s:#8CC6A5; --mint-i:#1E4433;
+    --sky:#E4EFF8;  --sky-s:#93BEDD;  --sky-i:#1D3A52;
+    --lav:#EAE4F7;  --lav-s:#A99BD6;  --lav-i:#33285C;
+    --but:#FBEFCF;  --but-s:#DFC183;  --but-i:#4A3711;
+    --pea:#FBE2D8;  --pea-s:#E5A98E;  --pea-i:#5A2E1D;
+    --rose:#FBDDE1; --rose-s:#E39AA2; --rose-i:#5C2029;
+    --grn:#DCEFDA;  --grn-s:#94C68C;  --grn-i:#23431F;
+    --amber:#B98A12;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--shell); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px; line-height:1.55;
+  }
+  .sheet{
+    background:var(--paper); max-width:1180px; margin:22px auto; padding:30px 38px 26px;
+    border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 24px 56px -40px rgba(40,30,15,.55);
+  }
+
+  /* ---------- header ---------- */
+  .head{ display:flex; align-items:flex-start; justify-content:space-between; gap:26px;
+         border-bottom:1px solid var(--line); padding-bottom:18px; flex-wrap:wrap; }
+  .eyebrow{ font-family:var(--mono); font-size:10.5px; letter-spacing:.22em;
+            text-transform:uppercase; color:var(--amber); font-weight:700; }
+  h1{ margin:8px 0 0; font-size:27px; letter-spacing:-.022em; line-height:1.15; }
+  h1 span{ color:var(--amber); }
+  .sub{ margin:8px 0 0; color:var(--muted); font-size:13.2px; max-width:80ch; }
+  .meta{ text-align:right; font-family:var(--mono); font-size:11px; color:var(--muted); line-height:1.95; white-space:nowrap; }
+  .meta b{ color:var(--ink); }
+
+  /* ---------- section ---------- */
+  section{ margin-top:30px; }
+  h2{ font-size:16px; margin:0 0 4px; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; }
+  h2::before{ content:""; width:22px; height:2px; border-radius:2px; background:var(--amber); }
+  .hint{ color:var(--soft); font-size:12px; margin:0 0 14px 32px; }
+
+  /* ---------- stat cards ---------- */
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .stat{ border:1px solid var(--line); border-radius:13px; padding:14px 16px; background:#fff; }
+  .stat .n{ font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1; }
+  .stat .l{ font-size:11.5px; color:var(--muted); margin-top:6px; font-weight:600; }
+  .stat .s{ font-family:var(--mono); font-size:10px; color:var(--soft); margin-top:3px; }
+
+  /* ---------- tables ---------- */
+  table{ width:100%; border-collapse:separate; border-spacing:0; font-size:12.6px;
+         border:1px solid var(--line); border-radius:13px; overflow:hidden; background:#fff; }
+  th, td{ text-align:left; padding:10px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th{ font-family:var(--mono); font-size:9.6px; letter-spacing:.13em; text-transform:uppercase;
+            color:var(--soft); font-weight:700; background:#F7F3EC; }
+  tbody tr:last-child td{ border-bottom:0; }
+  td.c, th.c{ text-align:center; }
+  .id{ font-family:var(--mono); font-size:10.6px; color:var(--muted); white-space:nowrap; }
+  .sp{ font-family:var(--mono); font-weight:700; font-size:11.5px; }
+  .scr{ font-family:var(--mono); font-size:10px; color:#6E655B; background:#F3EFE8;
+        border:1px solid var(--line); border-radius:6px; padding:1px 6px; white-space:nowrap; }
+  tbody tr:hover td{ background:#FDFBF7; }
+
+  /* sprint accent rows */
+  .s0{ background:var(--mint); } .s1{ background:var(--sky); }
+  .s2{ background:var(--lav); }  .s3{ background:var(--but); }
+  .s4{ background:var(--pea); }  .s5{ background:var(--grn); }
+  .tag{ display:inline-flex; align-items:center; gap:6px; font-family:var(--mono);
+        font-size:10px; font-weight:700; border-radius:999px; padding:2px 9px;
+        border:1px solid rgba(0,0,0,.12); color:var(--ink); white-space:nowrap; }
+  .swatch{ width:9px; height:9px; border-radius:3px; display:inline-block; }
+
+  /* sprint blocks */
+  .sprint{ border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:14px; background:#fff; }
+  .sprint-head{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .sprint-head .badge{ font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.1em;
+                       padding:3px 9px; border-radius:6px; border:1px solid rgba(0,0,0,.12); white-space:nowrap; }
+  .sprint-head .goal{ font-size:13px; font-weight:700; }
+  .sprint-head .goal em{ font-style:normal; color:var(--muted); font-weight:500; }
+  .sprint-head .pts{ margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap; }
+  .sprint table{ border:0; border-radius:0; }
+  .sprint thead th{ background:#FAF7F1; }
+
+  /* columns */
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .panel{ border:1px solid var(--line); border-radius:13px; background:#fff; padding:16px 18px; }
+  .panel h3{ margin:0 0 10px; font-size:12.5px; letter-spacing:.02em; display:flex; align-items:center; gap:8px; }
+  .panel ul{ margin:0; padding-left:17px; }
+  .panel li{ margin:5px 0; font-size:12.4px; color:#3D372F; }
+  .panel li b{ color:var(--ink); }
+
+  /* board */
+  .board{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .col{ border:1px solid var(--line); border-radius:11px; background:#fff; padding:11px 11px 13px; }
+  .col h4{ margin:0 0 8px; font-size:10.5px; font-family:var(--mono); letter-spacing:.09em;
+           text-transform:uppercase; color:var(--soft); display:flex; justify-content:space-between; gap:6px; }
+  .col .wip{ font-size:9px; color:#B9AF9F; }
+  .card-mini{ background:#FAF7F1; border:1px solid var(--line); border-left:3px solid var(--line);
+              border-radius:8px; padding:7px 9px; font-size:11px; margin-bottom:6px; }
+  .card-mini .cid{ font-family:var(--mono); font-size:9.5px; color:var(--soft); display:block; }
+
+  /* velocity chart */
+  .vc{ border:1px solid var(--line); border-radius:13px; background:#fff; padding:16px 18px 10px; }
+  .vc svg{ width:100%; height:auto; display:block; }
+
+  /* footer */
+  .foot{ margin-top:30px; border-top:1px solid var(--line); padding-top:14px;
+         display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
+         font-family:var(--mono); font-size:10.5px; color:var(--soft); }
+
+  @media (max-width:820px){
+    .stats{ grid-template-columns:1fr 1fr; }
+    .two{ grid-template-columns:1fr; }
+    .board{ grid-template-columns:repeat(2,1fr); }
+    .sheet{ padding:20px; }
+  }
+  @media print{
+    @page{ size:A4 portrait; margin:10mm; }
+    body{ background:#fff; font-size:11px; }
+    .sheet{ margin:0; border:0; box-shadow:none; border-radius:0; padding:0; max-width:none; }
+    section{ page-break-inside:avoid; }
+    .sprint{ page-break-inside:avoid; }
+    thead{ display:table-header-group; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ================= HEADER ================= -->
+  <div class="head">
+    <div>
+      <div class="eyebrow">Smart India Hackathon · Delivery Plan</div>
+      <h1>Honey Chain — <span>Scrum plan</span></h1>
+      <p class="sub">Five one-week sprints from empty repo to a judge-proof demo. Each sprint ends in something you can
+      actually show: a live hive first, then a minted batch, then a verified jar. Story points are relative estimates
+      for a five-member student team working roughly 12 hours a week each.</p>
+    </div>
+    <div class="meta">
+      <div><b>5</b> sprints × <b>1</b> week</div>
+      <div><b>5</b> members · <b>108</b> story points</div>
+      <div>velocity ≈ <b>22 SP</b> / sprint</div>
+      <div>v1.0 · A4 printable</div>
+    </div>
+  </div>
+
+  <!-- ================= AT A GLANCE ================= -->
+  <section>
+    <h2>At a glance</h2>
+    <p class="hint">Capacity assumes one college week per sprint: 4 working evenings + 1 review evening.</p>
+    <div class="stats">
+      <div class="stat" style="background:var(--mint)">
+        <div class="n">5</div><div class="l">sprints</div><div class="s">S0 → S4 · one week each</div>
+      </div>
+      <div class="stat" style="background:var(--sky)">
+        <div class="n">108</div><div class="l">story points</div><div class="s">25 stories · HC-01 → HC-25</div>
+      </div>
+      <div class="stat" style="background:var(--lav)">
+        <div class="n">22</div><div class="l">SP per sprint</div><div class="s">planning baseline</div>
+      </div>
+      <div class="stat" style="background:var(--but)">
+        <div class="n">4</div><div class="l">decision gates shipped</div><div class="s">sig · moisture · 2-sig · hash</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROLES ================= -->
+  <section>
+    <h2>Team &amp; Scrum roles</h2>
+    <p class="hint">Everyone codes. The role is an accountability, not a job title.</p>
+    <table>
+      <thead>
+        <tr><th style="width:22%">Scrum role</th><th style="width:14%">Member</th><th>Owns in this project</th><th style="width:16%">Backup / pair</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Product Owner</b></td><td>Member 1</td><td>Backlog order, judge narrative, Madhukranti positioning, scope decisions</td><td>Member 5</td></tr>
+        <tr><td><b>Scrum Master</b></td><td>Member 2</td><td>Ceremonies, blockers, board hygiene, WIP limits, demo logistics</td><td>Member 3</td></tr>
+        <tr><td><b>Dev — IoT &amp; firmware</b></td><td>Member 3</td><td>ESP32 firmware, sensors, device signing, edge rules, LoRaWAN</td><td>Member 2</td></tr>
+        <tr><td><b>Dev — chain &amp; contracts</b></td><td>Member 4</td><td>HoneyBatch.sol, IPFS pinning, hash chain, integrity checks</td><td>Member 1</td></tr>
+        <tr><td><b>Dev — front end &amp; UX</b></td><td>Member 5</td><td>Prototype UI, passport, QR flow, accessibility, demo polish</td><td>Member 4</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= SPRINT OVERVIEW ================= -->
+  <section>
+    <h2>Sprint overview</h2>
+    <p class="hint">Read this as the one-slide version for your mentor.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Sprint</th><th style="width:29%">Sprint goal</th>
+          <th>Shippable outcome</th><th style="width:12%">Demo in review</th><th class="c" style="width:7%">SP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag s0"><span class="swatch" style="background:var(--mint-s)"></span>S0 · Foundation</span></td>
+          <td><b>Everything runs and everyone has an identity.</b> Repo, design system, Fabric devnet, hardware ordered.</td>
+          <td>A devnet with 4 role identities and one dummy transaction; a clickable UI shell.</td>
+          <td>Repo + devnet tx</td><td class="c sp">16</td>
+        </tr>
+        <tr>
+          <td><span class="tag s1"><span class="swatch" style="background:var(--sky-s)"></span>S1 · Smart Hive</span></td>
+          <td><b>A real hive reports itself.</b> Sense → sign → transmit → alert, with a 30-day offline buffer.</td>
+          <td>A battery node streaming 15-min signed readings; the three alert rules firing on real breaches.</td>
+          <td>Live hive + alert</td><td class="c sp">26</td>
+        </tr>
+        <tr>
+          <td><span class="tag s2"><span class="swatch" style="background:var(--lav-s)"></span>S2 · Ledger &amp; Mint</span></td>
+          <td><b>A harvest lands on-chain and a QR resolves to it.</b> registerBatch, logHarvest, IPFS pin, /verify route.</td>
+          <td>A printed QR that opens a live record; moisture &gt; 20 % provably reverts.</td>
+          <td>Mint + scan</td><td class="c sp">24</td>
+        </tr>
+        <tr>
+          <td><span class="tag s3"><span class="swatch" style="background:var(--but-s)"></span>S3 · Traceability</span></td>
+          <td><b>All five hops are provable.</b> Two-signature custody, lot sealing, passport, tamper detection.</td>
+          <td>The Digital Honey Passport end to end, plus a tamper test that visibly breaks the chain.</td>
+          <td>Full journey + tamper</td><td class="c sp">25</td>
+        </tr>
+        <tr>
+          <td><span class="tag s4"><span class="swatch" style="background:var(--grn-s)"></span>S4 · Harden &amp; Demo</span></td>
+          <td><b>No dead ends, no excuses on stage.</b> Differentiation, offline demo mode, accessibility, rehearsal.</td>
+          <td>A 10-minute run buried twice, airplane-mode safe, with a recorded backup.</td>
+          <td>Full dry run</td><td class="c sp">17</td>
+        </tr>
+        <tr>
+          <td colspan="4" style="text-align:right; font-weight:700; background:#FAF7F1;">Total committed</td>
+          <td class="c sp" style="background:#FAF7F1; font-size:13px;">108</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= VELOCITY ================= -->
+  <section>
+    <h2>Planned capacity</h2>
+    <p class="hint">S1 and S3 carry the hardware and multi-signature risk, so they are the heaviest — plan the demo date around them, not the other way round.</p>
+    <div class="vc">
+      <svg viewBox="0 0 1080 240" role="img" aria-label="Planned story points per sprint">
+        <!-- grid -->
+        <g stroke="#E4DED4" stroke-width="1">
+          <line x1="60" y1="30" x2="1040" y2="30"/>
+          <line x1="60" y1="80" x2="1040" y2="80"/>
+          <line x1="60" y1="130" x2="1040" y2="130"/>
+          <line x1="60" y1="180" x2="1040" y2="180"/>
+        </g>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#948A7E">
+          <text x="46" y="34" text-anchor="end">30</text>
+          <text x="46" y="84" text-anchor="end">20</text>
+          <text x="46" y="134" text-anchor="end">10</text>
+          <text x="46" y="184" text-anchor="end">0</text>
+        </g>
+        <!-- baseline 22 SP -->
+        <line x1="60" y1="70" x2="1040" y2="70" stroke="#B98A12" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <text x="1044" y="66" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#B98A12" text-anchor="end">baseline 22 SP</text>
+
+        <!-- bars: x centers 170,360,550,740,930 · scale 5px per SP (0 at y=180) -->
+        <g>
+          <!-- S0 16 -->
+          <rect x="120" y="100" width="100" height="80" rx="8" fill="#E4F3E9" stroke="#8CC6A5"/>
+          <text x="170" y="92" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#1E4433">16</text>
+          <!-- S1 26 -->
+          <rect x="310" y="50" width="100" height="130" rx="8" fill="#E4EFF8" stroke="#93BEDD"/>
+          <text x="360" y="42" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#1D3A52">26</text>
+          <!-- S2 24 -->
+          <rect x="500" y="60" width="100" height="120" rx="8" fill="#EAE4F7" stroke="#A99BD6"/>
+          <text x="550" y="52" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#33285C">24</text>
+          <!-- S3 25 -->
+          <rect x="690" y="55" width="100" height="125" rx="8" fill="#FBEFCF" stroke="#DFC183"/>
+          <text x="740" y="47" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#4A3711">25</text>
+          <!-- S4 17 -->
+          <rect x="880" y="95" width="100" height="85" rx="8" fill="#DCEFDA" stroke="#94C68C"/>
+          <text x="930" y="87" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#23431F">17</text>
+        </g>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#6E655B" text-anchor="middle">
+          <text x="170" y="200">S0</text><text x="360" y="200">S1</text><text x="550" y="200">S2</text>
+          <text x="740" y="200">S3</text><text x="930" y="200">S4</text>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="10.5" fill="#948A7E" text-anchor="middle">
+          <text x="170" y="218">foundation</text><text x="360" y="218">smart hive</text>
+          <text x="550" y="218">ledger</text><text x="740" y="218">traceability</text><text x="930" y="218">demo</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= CEREMONIES ================= -->
+  <section>
+    <h2>Ceremonies</h2>
+    <p class="hint">Fifteen-minute dailies, standing up, in person or on a call. If it runs long it becomes a separate conversation.</p>
+    <table>
+      <thead><tr><th style="width:20%">Event</th><th style="width:20%">When</th><th style="width:12%">Timebox</th><th>Output that matters</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sprint planning</b></td><td>Monday, 09:30</td><td>90 min</td><td>Sprint goal agreed, stories pulled into Ready, each ≤ 8 SP and owned by one person</td></tr>
+        <tr><td><b>Daily scrum</b></td><td>Every evening, 19:00</td><td>15 min</td><td>Board updated; blockers named in the same breath as the work</td></tr>
+        <tr><td><b>Backlog refinement</b></td><td>Wednesday, 19:30</td><td>45 min</td><td>Next sprint's top 6 stories meet the Definition of Ready</td></tr>
+        <tr><td><b>Sprint review</b></td><td>Friday, 16:00</td><td>45 min</td><td>Working software demoed to the mentor — not slides</td></tr>
+        <tr><td><b>Retrospective</b></td><td>Friday, 17:00</td><td>30 min</td><td>One keep, one drop, one experiment; carried into next planning</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= BOARD ================= -->
+  <section>
+    <h2>Board &amp; WIP limits</h2>
+    <p class="hint">Five people, three work-in-progress slots. The limit exists because a half-finished story is worth zero points at review.</p>
+    <div class="board">
+      <div class="col">
+        <h4>Backlog</h4>
+        <div class="card-mini" style="border-left-color:var(--mint-s)"><span class="cid">HC-24</span>Accessibility + mobile pass</div>
+        <div class="card-mini" style="border-left-color:var(--mint-s)"><span class="cid">HC-25</span>Dry-run script + backup video</div>
+      </div>
+      <div class="col">
+        <h4>Ready <span class="wip">DoR met</span></h4>
+        <div class="card-mini" style="border-left-color:var(--sky-s)"><span class="cid">HC-19</span>Tamper detection + quarantine</div>
+        <div class="card-mini" style="border-left-color:var(--sky-s)"><span class="cid">HC-20</span>Search + not-found state</div>
+      </div>
+      <div class="col">
+        <h4>In progress <span class="wip">WIP 3</span></h4>
+        <div class="card-mini" style="border-left-color:var(--lav-s)"><span class="cid">HC-16</span>Two-signature custody</div>
+        <div class="card-mini" style="border-left-color:var(--lav-s)"><span class="cid">HC-18</span>Passport UI</div>
+      </div>
+      <div class="col">
+        <h4>Review / QA <span class="wip">WIP 2</span></h4>
+        <div class="card-mini" style="border-left-color:var(--but-s)"><span class="cid">HC-17</span>lotSeal batch → jars</div>
+      </div>
+      <div class="col">
+        <h4>Done <span class="wip">this sprint</span></h4>
+        <div class="card-mini" style="border-left-color:var(--grn-s)"><span class="cid">HC-11</span>registerBatch + logHarvest</div>
+        <div class="card-mini" style="border-left-color:var(--grn-s)"><span class="cid">HC-13</span>QR + /verify route</div>
+      </div>
+      <div class="col">
+        <h4>Blocked <span class="wip">needs owner</span></h4>
+        <div class="card-mini" style="border-left-color:var(--rose-s)"><span class="cid">HC-12</span>IPFS pin — awaiting API key</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEFINITION OF DONE ================= -->
+  <section>
+    <h2>Working agreements</h2>
+    <p class="hint">These are the two lists you negotiate once and then stop arguing about.</p>
+    <div class="two">
+      <div class="panel" style="background:var(--mint)">
+        <h3>Definition of Ready</h3>
+        <ul>
+          <li><b>One sentence</b> stating who benefits and why.</li>
+          <li><b>Acceptance criteria</b> written as something a machine can check.</li>
+          <li><b>Screen / module</b> named — Overview, Smart Hive, Blockchain or Passport.</li>
+          <li><b>Demo evidence</b> described: what the judges will see when it works.</li>
+          <li><b>Estimated</b> at ≤ 8 SP, and it fits inside one person's sprint.</li>
+          <li><b>No external dependency</b> without a named fallback.</li>
+        </ul>
+      </div>
+      <div class="panel" style="background:var(--sky)">
+        <h3>Definition of Done</h3>
+        <ul>
+          <li><b>Works from a cold start</b> on another member's laptop and on the demo machine.</li>
+          <li><b>Tested</b> — unit or a written manual script for anything hardware.</li>
+          <li><b>Reviewed</b> by a second pair of eyes before it reaches Done.</li>
+          <li><b>No console errors</b>, and the happy path plus the failure path both demonstrated.</li>
+          <li><b>Docs updated</b> in the README or the story comments.</li>
+          <li><b>Demoable</b> in under 60 seconds without narration from the author.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPRINT DETAIL ================= -->
+  <section>
+    <h2>Sprint detail — 25 stories</h2>
+    <p class="hint">"Screen" is the tab in the prototype the story lands on: <span class="scr">01</span> Overview, <span class="scr">02</span> Smart Hive, <span class="scr">03</span> Blockchain, <span class="scr">04</span> Verify.</p>
+
+    <!-- S0 -->
+    <div class="sprint">
+      <div class="sprint-head s0">
+        <span class="badge" style="background:#fff; color:var(--mint-i);">SPRINT 0</span>
+        <span class="goal">Foundation <em>— everything runs and everyone has an identity</em></span>
+        <span class="pts">16 SP · 5 stories</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:9%">ID</th><th style="width:33%">User story</th><th>Acceptance criteria</th><th class="c" style="width:7%">SP</th></tr></thead>
+        <tbody>
+          <tr><td class="id">HC-01</td><td>As a team, we need a repo and docs so work stops living in WhatsApp.</td><td><code>npm run dev</code> starts the prototype; README carries architecture, BOM and the sprint board link.</td><td class="c sp">3</td></tr>
+          <tr><td class="id">HC-02</td><td>As a presenter, I want a shared design system so every screen matches the deck.</td><td>Colour tokens, card, pill, button and honeycomb background reused across all four screens.</td><td class="c sp">3</td></tr>
+          <tr><td class="id">HC-03</td><td>As an IoT dev, I need the hardware ordered before week one ends.</td><td>BOM signed off; 5 hive kits (ESP32, DS18B20, SHT31, HX711 + load cells, MPU6050, NEO-6M, panel) ordered with known lead time.</td><td class="c sp">2</td></tr>
+          <tr><td class="id">HC-04</td><td>As a chain dev, I need a devnet with real role identities.</td><td>Fabric devnet up; beekeeper, processor, packer and regulator identities each submit one dummy transaction.</td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-05</td><td>As a developer, I need the event schema agreed before anyone codes against it.</td><td>Batch, Telemetry and Alert schemas in JSON, versioned v1, reviewed and signed off by all five members.</td><td class="c sp">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- S1 -->
+    <div class="sprint">
+      <div class="sprint-head s1">
+        <span class="badge" style="background:#fff; color:var(--sky-i);">SPRINT 1</span>
+        <span class="goal">Smart Hive <em>— a real hive reports itself</em></span>
+        <span class="pts">26 SP · 5 stories</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:9%">ID</th><th style="width:33%">User story</th><th>Acceptance criteria</th><th class="c" style="width:7%">SP</th></tr></thead>
+        <tbody>
+          <tr><td class="id">HC-06</td><td>As a beekeeper, I want my hive to report temperature, humidity, weight and position.</td><td>Node samples all four sensors every 15 min; temperature within ± 0.2 °C of a reference thermometer over 1 h.</td><td class="c sp">8</td></tr>
+          <tr><td class="id">HC-07</td><td>As the system, I must know a reading came from the device and not a person.</td><td>ESP32 signs each envelope with an ECDSA P-256 device key; the gateway rejects an unsigned or altered frame.</td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-08</td><td>As a beekeeper, I want to be told when something is wrong, not a month later.</td><td>R-01 (weight −1.5 kg/h), R-02 (temp &lt; 30 °C for 12 h), R-03 (RH &gt; 80 % for 24 h) each fire on a seeded breach and appear in the alert log.</td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-09</td><td>As an apiary in a dead-zone, I need data to survive a bad network.</td><td>LoRaWAN uplink with 4G fallback; a 24-hour offline test replays all readings in order with no gaps.</td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-10</td><td>As a presenter, I need a simulator that behaves exactly like the hardware.</td><td>Simulator payloads byte-identical to firmware payloads; the four demo buttons produce the same alerts the real node does.</td><td class="c sp">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- S2 -->
+    <div class="sprint">
+      <div class="sprint-head s2">
+        <span class="badge" style="background:#fff; color:var(--lav-i);">SPRINT 2</span>
+        <span class="goal">Ledger &amp; Mint <em>— a harvest lands on-chain and a QR resolves to it</em></span>
+        <span class="pts">24 SP · 5 stories</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:9%">ID</th><th style="width:33%">User story</th><th>Acceptance criteria</th><th class="c" style="width:7%">SP</th></tr></thead>
+        <tbody>
+          <tr><td class="id">HC-11</td><td>As a beekeeper, I want to mint a batch and log its harvest.</td><td><code>registerBatch</code> and <code>logHarvest</code> deployed; moisture &gt; 20 reverts with <code>MOISTURE_TOO_HIGH</code> and writes nothing; <code>HarvestLogged</code> emits. <span class="scr">03</span></td><td class="c sp">8</td></tr>
+          <tr><td class="id">HC-12</td><td>As a processor, I need the lab report stored without bloating the chain.</td><td>Lab PDF pinned to IPFS, CID returned in under 3 s, CID written in the harvest event.</td><td class="c sp">3</td></tr>
+          <tr><td class="id">HC-13</td><td>As a packer, I need a QR on the lid that opens the right record.</td><td>QR encodes <code>/verify/&lt;batchId&gt;</code>; scanned successfully on two phones and resolves to <code>verify(id)</code>. <span class="scr">04</span></td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-14</td><td>As a consumer, I want the read to be fast and public.</td><td>Read-only verify endpoint returns the five hops, p95 latency &lt; 300 ms, no auth required. <span class="scr">04</span></td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-15</td><td>As a judge, I want to see the chain, not just be told about it.</td><td>Ledger table lists index, batch, event, weight, moisture, block hash and previous hash. <span class="scr">03</span></td><td class="c sp">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- S3 -->
+    <div class="sprint">
+      <div class="sprint-head s3">
+        <span class="badge" style="background:#fff; color:var(--but-i);">SPRINT 3</span>
+        <span class="goal">Traceability <em>— all five hops are provable</em></span>
+        <span class="pts">25 SP · 5 stories</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:9%">ID</th><th style="width:33%">User story</th><th>Acceptance criteria</th><th class="c" style="width:7%">SP</th></tr></thead>
+        <tbody>
+          <tr><td class="id">HC-16</td><td>As a processor, I want no batch to move unless both parties agree.</td><td>A single signature leaves the batch with the current custodian; two signatures move it. <span class="scr">03</span></td><td class="c sp">8</td></tr>
+          <tr><td class="id">HC-17</td><td>As a packer, I need each jar lot tied back to one batch.</td><td><code>lotSeal(batchId)</code> maps lots 01–24 to the batch; a jar lot resolves to exactly one batch.</td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-18</td><td>As a consumer, I want one screen that tells me the whole story.</td><td>Passport renders beekeeper, region, floral source, moisture with ≤ 20 % chip, IPFS hash, lot and the five-hop timeline — all read from chain data only. <span class="scr">04</span></td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-19</td><td>As a regulator, I need tampering to be impossible to hide.</td><td>Editing a stored weight invalidates that block and every block after it; the chain pill flips to BROKEN within one verify cycle. <span class="scr">03</span></td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-20</td><td>As a consumer with a wrong code, I want an honest answer.</td><td>Unknown id renders a not-found state showing <code>verify(id) → (false, 0, 0)</code>, with valid examples offered. <span class="scr">04</span></td><td class="c sp">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- S4 -->
+    <div class="sprint">
+      <div class="sprint-head s4">
+        <span class="badge" style="background:#fff; color:var(--grn-i);">SPRINT 4</span>
+        <span class="goal">Harden &amp; Demo <em>— no dead ends, no excuses on stage</em></span>
+        <span class="pts">17 SP · 5 stories</span>
+      </div>
+      <table>
+        <thead><tr><th style="width:9%">ID</th><th style="width:33%">User story</th><th>Acceptance criteria</th><th class="c" style="width:7%">SP</th></tr></thead>
+        <tbody>
+          <tr><td class="id">HC-21</td><td>As a presenter, I need to answer "how is this different from Madhukranti?" in one breath.</td><td>Comparison table and a positioning one-liner approved by the mentor and visible on screen. <span class="scr">01</span></td><td class="c sp">3</td></tr>
+          <tr><td class="id">HC-22</td><td>As an operator, I want alerts to be acknowledged, not just displayed.</td><td>Acknowledge logs an operator entry, clears the banner, and the rule re-arms on the next breach. <span class="scr">02</span></td><td class="c sp">3</td></tr>
+          <tr><td class="id">HC-23</td><td>As a demo operator, I cannot depend on the venue Wi-Fi.</td><td>After one load the demo runs in airplane mode: tabs, simulations, minting, tamper test and passport all still work.</td><td class="c sp">5</td></tr>
+          <tr><td class="id">HC-24</td><td>As any user, I want it to work on the projector and on my phone.</td><td>Keyboard 1–4 switches tabs, focus rings visible, WCAG AA contrast on body text, no horizontal overflow at 390 px.</td><td class="c sp">3</td></tr>
+          <tr><td class="id">HC-25</td><td>As a team, we want the stage to be boring because we rehearsed.</td><td>Two timed run-throughs under 10 minutes, a recorded backup video, and a printed one-page script per member.</td><td class="c sp">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= RISKS ================= -->
+  <section>
+    <h2>Risks &amp; mitigations</h2>
+    <p class="hint">Reviewed every Friday during the retrospective. A risk with no owner is a wish, not a risk.</p>
+    <table>
+      <thead>
+        <tr><th style="width:30%">Risk</th><th class="c" style="width:8%">Impact</th><th class="c" style="width:8%">Likely</th><th>Mitigation</th><th style="width:10%">Owner</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hive hardware arrives late or a sensor fails</td>
+          <td class="c"><span class="tag" style="background:var(--rose); color:var(--rose-i)">High</span></td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td>Simulator is a first-class deliverable (HC-10) and is byte-identical, so the demo never depends on a solder joint.</td>
+          <td>Member 3</td>
+        </tr>
+        <tr>
+          <td>Venue Wi-Fi is unusable during judging</td>
+          <td class="c"><span class="tag" style="background:var(--rose); color:var(--rose-i)">High</span></td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td>Offline-first mode (HC-23) + recorded backup video + local hotspot on a phone.</td>
+          <td>Member 2</td>
+        </tr>
+        <tr>
+          <td>"Is this even a real blockchain?" challenge from judges</td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td class="c"><span class="tag" style="background:var(--rose); color:var(--rose-i)">High</span></td>
+          <td>Call it a devnet, show the hash linkage column, then run the tamper test live. Never overclaim a mainnet deployment.</td>
+          <td>Member 4</td>
+        </tr>
+        <tr>
+          <td>No real lab report available in time</td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td>Use a clearly labelled sample report; the rule under test is the moisture gate, not the lab itself.</td>
+          <td>Member 4</td>
+        </tr>
+        <tr>
+          <td>Exam week eats a sprint</td>
+          <td class="c"><span class="tag" style="background:var(--rose); color:var(--rose-i)">High</span></td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td>Pair on every 5-point story; keep S4 light so slippage lands there instead of on the demo.</td>
+          <td>Member 2</td>
+        </tr>
+        <tr>
+          <td>Scope creep — "add AI / add an app"</td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td class="c"><span class="tag" style="background:var(--but); color:var(--but-i)">Medium</span></td>
+          <td>Parking-lot list; only the Product Owner reorders the backlog, and only after S4 exit criteria are met.</td>
+          <td>Member 1</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= EXIT CRITERIA ================= -->
+  <section>
+    <h2>Definition of "we are done"</h2>
+    <p class="hint">The project is finished when all seven of these are true in front of a stranger.</p>
+    <div class="two">
+      <div class="panel" style="background:var(--but)">
+        <h3>Product</h3>
+        <ul>
+          <li>A hive reports signed telemetry and raises the three alerts.</li>
+          <li>A harvest mints with moisture ≤ 20 %, and reverts above it.</li>
+          <li>Custody needs two signatures; a single one is refused.</li>
+          <li>A printed QR opens a passport with all five hops.</li>
+        </ul>
+      </div>
+      <div class="panel" style="background:var(--pea)">
+        <h3>Demo &amp; delivery</h3>
+        <ul>
+          <li>The tamper test visibly breaks the chain on demand.</li>
+          <li>The whole story runs in under 10 minutes, offline.</li>
+          <li>Each member can present their own layer without notes.</li>
+          <li>Repo, README and the one-page script are handed over.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Honey Chain · scrum delivery plan · 5 sprints · 108 SP</span>
+    <span>companion to: honey-chain-flowchart.html · index.html prototype</span>
+  </div>
+</div>
+</body>
+</html>
